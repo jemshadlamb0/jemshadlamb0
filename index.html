@@ -292,11 +292,6 @@ html[data-theme="black"] .edai-logo.black{display:none}
 .reel-meta{margin-top:5px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:900px){.reel-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.reel-grid{grid-template-columns:1fr 1fr;gap:20px 14px}}
-/* broadcast-channel link placeholders — links to be posted by jemshadlamb0 */
-.ig-channel-soon{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1.5px dashed var(--line2);border-radius:999px;padding:9px 16px;white-space:nowrap}
-.ig-channel-main.is-soon{cursor:default}
-.ig-channel-main.is-soon:hover{transform:none}
-.ig-channel-main.is-soon:hover .t{color:inherit}
 /* telegram digest showcase — jemshadlamb0 tech lane only (black/red/white) */
 a.tag{text-decoration:none}
 a.tag:hover{border-color:var(--accent);color:var(--accent)}
@@ -594,6 +589,10 @@ html[data-theme="black"] .frame-sheet{background:#000}
 .ig-channel-join{flex:none;background:var(--accent);color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:9px 16px;white-space:nowrap}
 .ig-channel-note{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;border:1px solid var(--line2);background:var(--bg);padding:14px 18px;color:var(--muted);font-size:14.5px;line-height:1.55}
 .ig-channel-note strong{color:var(--ink)}
+a.ig-channel-note{text-decoration:none;transition:border-color .3s var(--ease)}
+a.ig-channel-note:hover{border-color:var(--accent)}
+a.ig-channel-note:hover strong{color:var(--accent)}
+.ig-channel-note .ig-channel-join{padding:7px 14px;font-size:12.5px}
 .ig-channel-note .tag2{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;white-space:nowrap}
 @media(max-width:640px){.ig-channel-main{flex-direction:column;align-items:flex-start;gap:14px;padding:16px}.ig-channel-note{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}}
 .ig-ava{overflow:hidden;padding:0}
@@ -1207,22 +1206,22 @@ body[data-mode="ai"] .theme-toggle button.on{background:#33b920;color:#fff}
             <div class="ig-handle">@jemshadlamb0</div>
             <div class="ig-sub2">Tech creator · founder of edailabs<br><span class="slogan-line">Tech&nbsp;<span class="rdot">.</span> Tested&nbsp;<span class="rdot">.</span> Applied&nbsp;<span class="rdot">.</span></span></div>
             <div class="ig-reel"><span class="rp"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg></span>Tech reels &amp; reviews</div>
-            <div class="ig-reel"><span class="rp"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg></span>jemshadlamb0 broadcast channel</div>
+            <div class="ig-reel"><span class="rp"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg></span>El jemshadlamb0 broadcast channel</div>
           </div>
         </div>
         <div class="ig-channels">
           <div class="ig-ch-kicker">Instagram broadcast channels</div>
-          <div class="ig-channel-main is-soon">
+          <a class="ig-channel-main" href="https://www.instagram.com/channel/AbbEt9ihusahplKw/" target="_blank" rel="noopener" aria-label="Join the El jemshadlamb0 broadcast channel on Instagram">
             <span>
-              <span class="t">jemshadlamb0 broadcast channel</span>
-              <span class="d" style="display:block">The one channel for <strong>both lanes</strong> — jemshadlamb0 tech updates and <span class="ai">edailabs</span> updates land here. edailabs has no separate broadcast channel. The channel link will be posted here.</span>
+              <span class="t">El jemshadlamb0</span>
+              <span class="d" style="display:block">The one broadcast channel for <strong>both lanes</strong> — jemshadlamb0 tech updates and <span class="ai">edailabs</span> updates land here. edailabs has no separate broadcast channel.</span>
             </span>
-            <span class="ig-channel-soon">Link coming soon</span>
-          </div>
-          <div class="ig-channel-note">
-            <span><strong>MyPicks</strong> — a second broadcast channel, mostly for affiliate links. Just started, still small and not very active yet. Its link will be posted here too.</span>
-            <span class="ig-channel-soon">Link coming soon</span>
-          </div>
+            <span class="ig-channel-join">Join channel ↗</span>
+          </a>
+          <a class="ig-channel-note" href="https://www.instagram.com/channel/AbYhVLmhRAy6NkXa/" target="_blank" rel="noopener" aria-label="Join the My Picks broadcast channel on Instagram">
+            <span><strong>My Picks</strong> — a second broadcast channel, mostly for affiliate links. Just started, still small and not very active yet.</span>
+            <span class="ig-channel-join">Join ↗</span>
+          </a>
         </div>
       </div>
 
@@ -1383,7 +1382,7 @@ body[data-mode="ai"] .theme-toggle button.on{background:#33b920;color:#fff}
       <h3 class="sub rv">Reach me</h3>
 
       <div class="ledger rv">
-        <div class="row"><div class="k">Instagram</div><div><div class="t"><a href="https://instagram.com/jemshadlamb0" target="_blank" rel="noopener" style="text-decoration:none">@jemshadlamb0 <span class="arr">↗</span></a></div><div class="d">Reels, reviews, and the jemshadlamb0 broadcast channel — edailabs updates land there too. MyPicks is the small, newly started affiliate-link channel. Both channel links will be posted in Chapter 5.</div></div><div class="meta">REELS</div></div>
+        <div class="row"><div class="k">Instagram</div><div><div class="t"><a href="https://instagram.com/jemshadlamb0" target="_blank" rel="noopener" style="text-decoration:none">@jemshadlamb0 <span class="arr">↗</span></a></div><div class="d">Reels, reviews, and the El jemshadlamb0 broadcast channel — edailabs updates land there too. My Picks is the small, newly started affiliate-link channel. Both channels are linked in Chapter 5.</div></div><div class="meta">REELS</div></div>
         <div class="row"><div class="k">WhatsApp</div><div><div class="t"><a href="https://chat.whatsapp.com/EjTzb6MXAKjBut5XrmTyDQ" target="_blank" rel="noopener" style="text-decoration:none">LEVTATN <span class="arr">↗</span></a></div><div class="d">Private WhatsApp group for entrepreneurs — where the business-consulting direction is taking shape.</div></div><div class="meta">ENTREPRENEURS</div></div>
       <div class="row"><div class="k">LinkedIn</div><div><div class="t"><a href="https://linkedin.com/in/jemshadlamb0" target="_blank" rel="noopener" style="text-decoration:none">in/jemshadlamb0 <span class="arr">↗</span></a></div><div class="d">Professional profile — CampusCrew Ambassador, Kerala community.</div></div><div class="meta">PROFESSIONAL</div></div>
         <div class="row"><div class="k">GitHub</div><div><div class="t"><a href="https://github.com/jemshadlamb0" target="_blank" rel="noopener" style="text-decoration:none">github.com/jemshadlamb0 <span class="arr">↗</span></a></div><div class="d">Code &amp; builds — Bass Router v0.3 Alpha (Windows x64), BearingCalc in alpha testing.</div></div><div class="meta">CODE &amp; BUILDS</div></div>
@@ -2014,7 +2013,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
     brands: "Chapter 2 in short: two brands, two lanes that never mix. jemshadlamb0 is personal tech — reviews and launches in Malayalam, black/red/white, with daily Malayalam tech news on Telegram. edailabs is AI, automation and robotics research & development and education for a Keralam audience, with its own identity and its own chapter next.",
     edailabs: "Chapter 3 in short: edailabs, which he founded, is an AI, automation and robotics research & development and educational page for a Keralam audience — not a news-only brand. Daily Malayalam AI news and a weekly digest are one part of it, alongside the Prompt Engineering Zero to Hero course and the @edailabs YouTube channel — 846 subscribers, 41 videos, 2,12,961 total views since October 2023, including AI songs; the most watched, #solaanu_koyaa, has about 190K views. The chapter closes with an @edailabs Instagram reel shelf — 58 followers, 81 posts — showing the AWS AI Bootcamp, WhatsApp AI ban, Gemini creative and one-prompt-full-video reels, each with its real thumbnail linking to the reel itself. It started when ChatGPT launched in India — he began exploring AI then, across many AI platforms, tools and apps. Its vision: AI accessible for everyone — not locked behind English, jargon or expensive tools, explained in Malayalam in plain language. Its value: AI for everyone. Its slogan, always in small letters: prompting the future.",
     pipelines: "Chapter 4 in short: two private news pipelines, a custom automated content pipeline publishing soon, and two builds he talks about. The edailabs AI news pipeline runs news selection, editorial Malayalam translation, Telegram parsing with a rich text editor and automated content delivery for the daily AI news and weekly digest; the jemshadlamb0 tech news pipeline does the same for daily Malayalam tech news on Telegram. A custom automated content pipeline inspired by both is in progress and publishing soon. Both wait for his human approval. Bass Router v0.3, C++ audio output device automation for Windows x64, is in Alpha (build in progress); BearingCalc, bearing identification by measurements with exact company part numbers, is in alpha testing.",
-    videos: "Chapter 5 in short: his YouTube and Instagram work, highlighted. On YouTube (@jemshadlamb0 — 109 subscribers, 48 videos) the chapter shows the most recent long videos, eight minutes or longer, and the most-watched Shorts. On Instagram (@jemshadlamb0 — 2,832 followers, 221 posts). A separate reels section shows jemshadlamb0 reels only — watchbox unboxing, Nillkin tempered glass, studio setup and BLON BL-03 cable ASMR — each with its real 9:16 Instagram thumbnail linking to the reel itself. His jemshadlamb0 Instagram broadcast channel carries both jemshadlamb0 and edailabs updates — edailabs has no separate broadcast channel — and MyPicks is a second, newly started channel mostly for affiliate links, still small and not very active yet; both channel links will be posted in Chapter 5. Reviews come after real use, and every spec is tied to a real-life consequence.",
+    videos: "Chapter 5 in short: his YouTube and Instagram work, highlighted. On YouTube (@jemshadlamb0 — 109 subscribers, 48 videos) the chapter shows the most recent long videos, eight minutes or longer, and the most-watched Shorts. On Instagram (@jemshadlamb0 — 2,832 followers, 221 posts). A separate reels section shows jemshadlamb0 reels only — watchbox unboxing, Nillkin tempered glass, studio setup and BLON BL-03 cable ASMR — each with its real 9:16 Instagram thumbnail linking to the reel itself. His El jemshadlamb0 Instagram broadcast channel carries both jemshadlamb0 and edailabs updates — edailabs has no separate broadcast channel — and My Picks is a second, newly started channel mostly for affiliate links, still small and not very active yet; both channels are linked in Chapter 5. Reviews come after real use, and every spec is tied to a real-life consequence.",
     telegram: "Chapter 6 in short: the Telegram community, in two lanes. Channels: jemshadlamb0 (t.me/jemshadlamb0) for Malayalam tech news daily, and edailabs (t.me/edailabs) for Malayalam AI news daily plus the weekly digest — the digest is edailabs only. Groups: community discussion groups for tech and for AI. And the community bot @edailabspipelinebot (t.me/edailabspipelinebot) for the weekly AI news digest in Malayalam. Behind it all, the private pipelines research, verify, draft, pass QA and wait for his human approval. Nothing auto-publishes.",
     consulting: "Chapter 7 in short: a glimpse of his future direction — brand and business consulting for creators and small businesses, including brand building and AI/automation adoption guidance. It's honestly framed as a glimpse, not a launched service: no client wall, no prices, no promised results. LEVTATN is his private WhatsApp group for entrepreneurs, linked in Chapters 7 and 8. The conversation starts in Chapter 8.",
     contact: "Chapter 8 in short: contact for collaborations, AI app testing, platforms, tech product reviews, or business consultation. For collaborations, work and business, email jemshadabdulsathar@yahoo.com — shown in Chapter 8. For edailabs-related mail there is a separate edailabs inbox in the same chapter, also click-to-reveal. Instagram is @jemshadlamb0, and LEVTATN, the private WhatsApp group for entrepreneurs, is linked there too."
@@ -2028,7 +2027,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
     }
     if (/bearing|calc|part number/.test(q)) return "BearingCalc is in alpha testing: give it a bearing's measurements — or search by number — and it identifies the exact bearing, with exact company part numbers as the primary output and kit contents listed item by item. Early alpha build, being checked and corrected. Details in Chapter 4.";
     if (/bass|audio|router/.test(q)) return "Bass Router v0.3 is one of the builds he talks about publicly: audio output device automation written in C++ for Windows x64, routing sound to the right output device automatically. It's in Alpha — build in progress, being tested and fixed in real use, not a finished release — so there's no download or release date promised. The honest status is in Chapter 4.";
-    if (/broadcast|mypicks/.test(q)) return "On Instagram there are two broadcast channels. The main jemshadlamb0 broadcast channel carries both jemshadlamb0 tech updates and edailabs updates — edailabs has no separate broadcast channel. MyPicks is a second, newly started channel, mostly for affiliate links, still small and not very active yet. Both are showcased in Chapter 5, and their channel links will be posted there.";
+    if (/broadcast|my ?picks|el jemshad/.test(q)) return "On Instagram there are two broadcast channels, both linked in Chapter 5. The main one, El jemshadlamb0 (instagram.com/channel/AbbEt9ihusahplKw), carries both jemshadlamb0 tech updates and edailabs updates — edailabs has no separate broadcast channel. My Picks (instagram.com/channel/AbYhVLmhRAy6NkXa) is a second, newly started channel, mostly for affiliate links, still small and not very active yet.";
     if (/levtatn|whatsapp|entrepreneur/.test(q)) return "LEVTATN is his private WhatsApp group for entrepreneurs — the room where the business-consulting direction is taking shape. The join link is in Chapter 7 and in the Reach me list in Chapter 8.";
     if (/telegram|digest|bot|group/.test(q)) return "The Telegram community runs in two lanes — Chapter 6 on this page. Channels: jemshadlamb0 (t.me/jemshadlamb0), Malayalam tech news daily; edailabs (t.me/edailabs), Malayalam AI news daily plus the weekly digest, which belongs to edailabs only. There are community discussion groups for tech and for AI, and the community bot @edailabspipelinebot (t.me/edailabspipelinebot) for the weekly AI news digest in Malayalam.";
     if (/edailabs|prompting/.test(q)) return SUMMARIES.edailabs;
