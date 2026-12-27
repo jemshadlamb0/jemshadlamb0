@@ -1,0 +1,74 @@
+name: Update social stats
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch YouTube subscriber counts
+        run: |
+          python3 <<'PY'
+          import json
+          import re
+          import urllib.request
+
+          handles = ["jemshadlamb0", "edailabs"]
+          stats = {"youtube": {}}
+          patterns = [
+              r'"subscriberCountText":\{"simpleText":"([^"]+)"\}',
+              r'"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]+)"\}',
+              r'([\d.,]+[KMB]?)\s+subscribers',
+          ]
+
+          for handle in handles:
+              url = f"https://www.youtube.com/@{handle}"
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "Mozilla/5.0",
+                      "Accept-Language": "en-US,en;q=0.9",
+                  },
+              )
+              html = urllib.request.urlopen(request, timeout=30).read().decode(
+                  "utf-8", "ignore"
+              )
+              count = None
+              for pattern in patterns:
+                  match = re.search(pattern, html)
+                  if match:
+                      count = match.group(1).replace(" subscribers", "").strip()
+                      break
+              if not count:
+                  raise SystemExit(f"Could not find subscriber count for @{handle}")
+              stats["youtube"][handle] = {
+                  "handle": f"@{handle}",
+                  "url": url,
+                  "subscribers": count,
+              }
+
+          with open("stats.json", "w", encoding="utf-8") as file:
+              json.dump(stats, file, indent=2)
+              file.write("\n")
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update social stats"
+            git push
+          fi
