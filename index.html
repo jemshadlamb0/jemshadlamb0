@@ -726,7 +726,6 @@ body[data-mode="ai"] .theme-toggle button.on{background:#33b920;color:#fff}
 .lang-toggle button:hover{opacity:.9;filter:none}
 .lang-toggle button.on{opacity:1;filter:none;box-shadow:0 0 0 2px var(--accent)}
 .lang-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.foot-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:980px){.lang-toggle{margin-left:auto}.nav-in .theme-toggle{margin-left:0}}
 @media(max-width:560px){
   .nav-in{gap:6px;padding:0 12px}
@@ -1474,8 +1473,6 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 calc(142p
 .foot-min .who{font-weight:900;letter-spacing:-.03em;font-size:20px}
 .foot-min .who span{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11.5px;letter-spacing:.14em;color:var(--faint);margin-right:10px}
 .foot-min .who .rights{margin:0 0 0 10px;text-transform:uppercase}
-.foot-min .theme-toggle{padding:1px}
-.foot-min .theme-toggle button{padding:1px 7px;font-size:10px;min-height:20px}
 @media(max-width:640px){footer{padding-bottom:calc(228px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 
 /* ---------- floating ask ---------- */
@@ -1760,11 +1757,6 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
 <footer>
   <div class="wrap foot-min">
     <div class="who"><span class="copy">© <span id="year">2026</span></span><span class="rights">All rights reserved</span><strong>jemshadlamb0</strong></div>
-    <div class="foot-controls"><div class="lang-toggle" role="group" aria-label="Language"><button class="on" type="button" data-lang-choice="en" aria-label="English" title="English" aria-pressed="true"><span class="flag" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="24" height="24" fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#fff" stroke-width="4.8"/><path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="1.7"/><path d="M12 0V24M0 12H24" stroke="#fff" stroke-width="8"/><path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="4.8"/></svg></span></button><button type="button" data-lang-choice="ml" aria-label="Malayalam" title="Malayalam" aria-pressed="false"><span class="flag" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect width="24" height="8" fill="#FF9933"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#138808"/><g stroke="#000080" stroke-width=".85"><circle cx="12" cy="12" r="3.1" fill="none"/><path d="M12 8.9V15.1M8.9 12H15.1M9.8 9.8L14.2 14.2M14.2 9.8L9.8 14.2"/></g><circle cx="12" cy="12" r=".85" fill="#000080"/></svg></span></button></div>
-    <div class="theme-toggle" role="group" aria-label="Light or black theme">
-      <button class="on" type="button" data-theme-choice="light">Light</button>
-      <button type="button" data-theme-choice="black">Black</button>
-    </div></div>
   </div>
 </footer>
 
