@@ -1710,6 +1710,33 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
   .mv dd{max-width:760px}
   .cert-fig{max-width:640px}
 }
+/* portrait / narrow desktop (981–1199px): the full row — wordmark, eight
+   nav links, flag + Light/Black toggles and the sound button — is wider
+   than the screen here, and wider still once the mini avatar slides in
+   after the hero photo, which pushed the sound button off the right edge.
+   Tighten gaps, padding and type in this band only, so every control
+   stays fully on screen; phone (<=980px, links hidden) and wide PC
+   (>=1200px) keep their existing header exactly. */
+@media(min-width:981px) and (max-width:1149px){
+  .nav-in,html[lang="ml"] .nav-in{gap:10px;padding-left:20px;padding-right:20px}
+  .nav-avatar{margin-right:-10px}
+  body.past-photo .nav-avatar{width:30px;height:30px;margin-right:0}
+  body.past-photo .nav-avatar img{width:30px;height:30px}
+  .wordmark,html[lang="ml"] .wordmark{font-size:18px}
+  .nav-links{gap:9px}
+  .nav-links a{font-size:12.5px;padding:8px 1px}
+  /* Malayalam link labels run wider, so they tighten a step further */
+  html[lang="ml"] .nav-links{gap:7px}
+  html[lang="ml"] .nav-links a{font-size:12px;padding:8px 1px}
+  .theme-toggle button{padding:2px 7px}
+  .lang-toggle button .flag{width:20px;height:20px}
+}
+@media(min-width:1150px) and (max-width:1199px){
+  .nav-in,html[lang="ml"] .nav-in{gap:20px;padding-left:26px;padding-right:26px}
+  .nav-avatar{margin-right:-20px}
+  body.past-photo .nav-avatar{margin-right:-4px}
+  .nav-links,html[lang="ml"] .nav-links{gap:14px}
+}
 /* roomier spacing once there is width to spare */
 @media(min-width:1280px){
   .nav-in{gap:32px}
