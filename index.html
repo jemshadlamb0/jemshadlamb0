@@ -4909,7 +4909,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
 </script>
 
 <style>
-/* Happy New Year 2027 — 1 Jan 2027 IST only, first open, once that day.
+/* Happy New Year 2027 — 1 Jan 2027 IST only, every visit that day.
    Party poppers burst from both bottom corners, confetti flies across,
    "Happy New Year" pops in with the burst, then 2027 glows in and the
    clarity line settles underneath. */
@@ -4953,16 +4953,12 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
 (function(){
   "use strict";
   /* Preview: open with ?newyear=preview (or #newyear=preview) to replay the
-     effect on any date, as many times as needed. Preview never touches the
-     once-a-day record, so the real greeting still shows on the day. */
+     effect on any date, as many times as needed. */
   var preview = /[?&#]newyear=preview\b/.test(window.location.search + window.location.hash);
-  /* Live rule unchanged: 1 January 2027 in Kerala (IST = UTC+5:30), and no other date. */
+  /* Live rule: 1 January 2027 in Kerala (IST = UTC+5:30), every visit
+     that full day, and no other date. */
   var ist = new Date(Date.now() + 19800000);
   if (!preview && (ist.getUTCFullYear() !== 2027 || ist.getUTCMonth() !== 0 || ist.getUTCDate() !== 1)) return;
-  if (!preview) try {
-    if (window.localStorage.getItem("jemshadlamb0-ny2027") === "2027-01-01") return;
-    window.localStorage.setItem("jemshadlamb0-ny2027", "2027-01-01");
-  } catch (e) { /* storage unavailable: still greet, dismissible as ever */ }
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var star = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 C22 14 26 18 39 20 C26 22 22 26 20 39 C18 26 14 22 1 20 C14 18 18 14 20 1 Z" fill="COLOR"/></svg>';
   function popper(color, stripe){
