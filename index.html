@@ -631,8 +631,8 @@ a.tag:hover{border-color:var(--accent);color:var(--accent)}
 /* ambassador certificate total click count — always visible under the
    certificate, before and after reveal, so the count is never hidden
    by the cover. The dot marks it as the live overall total. */
-.cert-click-count{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;white-space:nowrap}
-.cert-click-count::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent)}
+.cert-click-count,.visitor-count{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cert-click-count::before,.visitor-count::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent)}
 /* one flat horizontal grid: 4 across desktop, 3 mid, 2 mobile — never a single stack */
 .ledger:has(.cert-grid){padding-top:16px}
 .cert-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -2364,6 +2364,9 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:34px 0 calc(142p
 .foot-min .who .rights{margin:0 0 0 10px;text-transform:uppercase}
 .foot-note{flex-basis:100%;margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);max-width:720px}
 .foot-note+.foot-note{margin-top:6px}
+/* visitor count capsule — same live-total pill as the certificate
+   click count, on its own line above the copyright row */
+.foot-visitors{flex-basis:100%;margin:20px 0 0}
 /* copyright line closes the page — full width, below the AI note */
 .foot-min .who.foot-copyright{flex-basis:100%;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .foot-min .foot-legal-title{margin-top:0}
@@ -2524,6 +2527,10 @@ html[data-theme="black"] .drawer-input input{background:#000000;color:#ffffff}
 /* short screens: chips scroll in their own band instead of squeezing
    the message area out of the window */
 @media(max-height:720px){.chips{max-height:30dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+/* phone typing: once the on-screen keyboard is up (input focused, JS
+   adds .typing), the preset-question capsules go away entirely so they
+   don't eat the little screen the keyboard leaves; they return on blur */
+@media(max-width:640px){#drawer.typing .chips{display:none}}
 @media(prefers-reduced-motion:reduce){.drawer-head .avatar,.drawer-head .avatar img{transition:none}#drawer.open,#drawer.closing{animation:none}}
 
 /* --- corrections: handle, heading links, edailabs brand type, dock, footer --- */
@@ -2698,6 +2705,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
     </ol>
     <p class="foot-note">jemshadlamb0 and edailabs are brands solely created by Jemshad Abdul Sathar. The names, and the original content and design on this site, are his copyrighted property. No one may use, copy or reproduce them without his prior written authorization; unauthorized use is prohibited and may lead to legal consequences.</p>
     <p class="foot-note">This website was created with the help of AI.</p>
+    <p class="foot-visitors"><span class="visitor-count" id="visitorCount" aria-live="polite">Visitors</span></p>
     <div class="who foot-copyright"><span class="copy">© <span id="year">2026</span></span><span class="rights">All rights reserved</span><strong>jemshadlamb0</strong></div>
   </div>
 </footer>
@@ -3194,11 +3202,16 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
       greeted = true;
       addRobot("Questions on jemshadlamb0, edailabs, or the private news pipelines — answers built only from facts on this page.");
     }
-    setTimeout(function(){ input.focus(); }, 360);
+    /* desktop only: on a phone, auto-focus would throw the keyboard up
+       the moment the drawer opens — let the tap on the input do that */
+    if (window.matchMedia("(pointer:fine)").matches){
+      setTimeout(function(){ input.focus(); }, 360);
+    }
   }
   function closeDrawer(){
     if (!drawer.classList.contains("open")) return;
     document.body.classList.remove("drawer-open");
+    drawer.classList.remove("typing");
     backdrop.classList.remove("open");
     drawer.classList.remove("open");
     drawer.classList.add("closing");
@@ -3219,6 +3232,10 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openDrawer(); }
     if (e.key === "Escape") closeDrawer();
   });
+  /* typing state drives the phone rule that hides the preset-question
+     capsules while the on-screen keyboard is open */
+  input.addEventListener("focus", function(){ drawer.classList.add("typing"); });
+  input.addEventListener("blur", function(){ drawer.classList.remove("typing"); });
   document.getElementById("askForm").addEventListener("submit", function(e){
     e.preventDefault();
     var v = input.value.trim();
@@ -3359,6 +3376,49 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
     if (IS_LIVE) fetchCount("POST");
   }
   fetchCount("GET");
+
+  /* Visitor count: same counter backend, separate "visitors" key —
+     GET ?key=visitors reads, POST ?key=visitors counts this visit
+     once per browser session. The backend must honour the key and
+     echo it back ({key:"visitors",count:n}); until it does, replies
+     carry no key, so nothing is shown and no POST is sent — the
+     certificate click total can never be mistaken for visitors or
+     inflated by visits. Draft/preview never counts: same live-site
+     guard and CORS as the click counter, so the capsule keeps its
+     plain "Visitors" label there. */
+  var visitorEl = document.getElementById("visitorCount");
+  var VISIT_URL = COUNT_URL + "?key=visitors";
+  var shownVisitors = null;
+  function showVisitors(n){
+    if (!visitorEl || typeof n !== "number" || !isFinite(n) || n < 0) return;
+    if (shownVisitors !== null && n < shownVisitors) n = shownVisitors;
+    shownVisitors = n;
+    visitorEl.textContent = n.toLocaleString("en-IN") + (n === 1 ? " visitor" : " visitors");
+  }
+  function visitReply(d){
+    return (d && d.key === "visitors" && typeof d.count === "number") ? d.count : null;
+  }
+  function fetchVisitors(method){
+    try {
+      return fetch(VISIT_URL, { method: method, cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(visitReply)
+        .catch(function(){ return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  if (visitorEl){
+    fetchVisitors("GET").then(function(n){
+      if (n === null) return; /* backend has no visitors key yet */
+      var counted = false;
+      try { counted = window.sessionStorage.getItem("jemshadlamb0-visit-counted") === "1"; } catch (e) {}
+      if (IS_LIVE && !counted){
+        try { window.sessionStorage.setItem("jemshadlamb0-visit-counted", "1"); } catch (e) {}
+        fetchVisitors("POST").then(function(m){ showVisitors(m === null ? n : m); });
+      } else {
+        showVisitors(n);
+      }
+    });
+  }
 
   /* YouTube stats: channel subscribers/videos/views and shelf view
      counts refresh on load from the stats backend (GET returns
@@ -3985,6 +4045,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
   "— to audiences encountering AI for the first time.":"ആണ് — AI ആദ്യമായി കാണുന്ന ആളുകൾക്ക്.",
   "Click to reveal certificate":"സർട്ടിഫിക്കറ്റ് കാണാൻ ക്ലിക്ക് ചെയ്യൂ",
   "Total clicks":"ആകെ ക്ലിക്കുകൾ",
+  "Visitors":"സന്ദർശകർ",
   "Tap to enlarge ↗":"വലുതാക്കാൻ തൊടൂ ↗",
   "CampusCrew Ambassador — Certificate of Ambassadorship":"CampusCrew Ambassador — അംബാസഡർ സർട്ടിഫിക്കറ്റ്",
   "Click to reveal":"കാണാൻ ക്ലിക്ക് ചെയ്യൂ",
@@ -4765,6 +4826,7 @@ body[data-mode="ai"] .sound-toggle[aria-pressed="true"]{color:#33b920;border-col
   function pattern(text){
     var m;
     if ((m = text.match(/^([\d,]+) total clicks?$/))) return "ആകെ " + m[1] + " ക്ലിക്കുകൾ";
+    if ((m = text.match(/^([\d,]+) visitors?$/))) return m[1] + " സന്ദർശകർ";
     if ((m = text.match(/^Summarise the (\w+) chapter$/))) return (CHAPTERS[m[1]] || m[1]) + " അധ്യായം ചുരുക്കി പറയൂ";
     if ((m = text.match(/^By Kerala schedule, right now: (.+) \(([^)]+)\)\. That's schedule-based.*$/)))
       return "കേരളത്തിലെ സമയം നോക്കി പറയുന്നതാണ്, ഇപ്പോൾ: " + (ML[m[1]] || m[1]) + " (" + m[2] + "). ഇത് സമയക്രമം നോക്കിയുള്ള കണക്കാണ്, തത്സമയം പിന്തുടരുന്നതല്ല. മുകളിലെ ക്ലോക്ക് Asia/Kolkata സമയമാണ് കാണിക്കുന്നത്. ഓരോ സമയത്തിനുള്ളിലും സ്റ്റാറ്റസ് രസകരമായി മാറിക്കൊണ്ടിരിക്കും — രാവിലെ ആദ്യം ചായ, ഉച്ചയ്ക്ക് വിശ്രമം, രാത്രി വൈകി ഉറങ്ങാൻ ശ്രമം. ഉറപ്പുള്ള കാര്യങ്ങൾ അതേപടി നിൽക്കും: ഞായറാഴ്ച രാവിലെ ഞായറാഴ്ച ലേഖനങ്ങൾ (രാവിലെ 6:30–8:00), വൈകുന്നേരം 5:30–6:20 edailabs-നായി ഇന്നത്തെ AI ന്യൂസ് പഠിക്കൽ, പിന്നെ IST വൈകുന്നേരം 6:20–8:00 edailabs ദിവസത്തെ പോസ്റ്റ് തയ്യാറാക്കലും പബ്ലിഷ് ചെയ്യലും.";
