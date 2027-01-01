@@ -30,7 +30,7 @@
 
   if (socialGrid) {
     socialGrid.innerHTML = data.socials.map((item) => {
-      const href = item.href || "";
+      const href = /^https:\/\//.test(item.href || "") ? item.href : "";
       const link = href
         ? '<a class="social-visit" href="' + escapeHtml(href) + '" target="_blank" rel="noreferrer">Visit profile <span aria-hidden="true">↗</span></a>'
         : '<span class="social-visit disabled" title="Add the profile URL in creator-data.js">Profile link needed <span aria-hidden="true">⌨</span></span>';
@@ -47,15 +47,16 @@
   }
 
   if (contentGrid) {
-    contentGrid.innerHTML = data.content.map((item) =>
-      '<article class="content-card"><div class="content-card-head"><span>CONTENT PILLAR</span><span class="content-num">' +
+    contentGrid.innerHTML = data.content.map((item) => {
+      const href = /^https:\/\//.test(item.href || "") ? item.href : "";
+      return '<article class="content-card"><div class="content-card-head"><span>CONTENT PILLAR</span><span class="content-num">' +
       escapeHtml(item.number) + '</span></div><div class="content-symbol" aria-hidden="true">' +
       escapeHtml(item.symbol) + '</div><h3>' + escapeHtml(item.title) + '</h3><p>' +
       escapeHtml(item.description) + '</p><div class="content-card-head"><span>' +
-      escapeHtml(item.format) + '</span></div><a href="' + escapeHtml(item.href) +
+      escapeHtml(item.format) + '</span></div><a href="' + escapeHtml(href) +
       '" target="_blank" rel="noreferrer">' + escapeHtml(item.linkLabel) +
-      ' <span aria-hidden="true">↗</span></a></article>'
-    ).join("");
+      ' <span aria-hidden="true">↗</span></a></article>';
+    }).join("");
   }
 
   const year = $("#current-year");
